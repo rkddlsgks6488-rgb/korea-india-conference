@@ -6,7 +6,7 @@
   "scripts": {
     "server": "node server.js",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node -e \"const fs=require('fs'); fs.mkdirSync('docs',{recursive:true}); fs.copyFileSync('dist/index.html','docs/index.html');\"",
     "start": "node server.js"
   },
   "keywords": [],

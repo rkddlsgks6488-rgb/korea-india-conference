@@ -1,5 +1,3 @@
-import mqtt from 'mqtt';
-
 const MQTT_BROKERS = [
   'wss://broker.emqx.io:8084/mqtt',
   'wss://broker.hivemq.com:8884/mqtt',
@@ -113,9 +111,12 @@ class HybridSyncClient {
   }
 
   connectBrokers() {
+    const mqttLib = typeof window !== 'undefined' ? window.mqtt : null;
+    if (!mqttLib) return;
+
     MQTT_BROKERS.forEach((url) => {
       try {
-        const client = mqtt.connect(url, {
+        const client = mqttLib.connect(url, {
           clean: true,
           reconnectPeriod: 3000,
           connectTimeout: 8000,
