@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: korea-india-conference
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST_PIN
+        value: "1218"
