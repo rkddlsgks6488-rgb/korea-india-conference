@@ -119,7 +119,7 @@ export default function PresenterView({ state, socket, compact = false, lang = '
   const krCount = state.participants.filter((p) => p.country === 'KR').length;
   const inCount = state.participants.filter((p) => p.country === 'IN').length;
 
-  const studentJoinUrl = `${window.location.origin}/?mode=student&lang=${lang}`;
+  const studentJoinUrl = `${window.location.origin}${window.location.pathname}?mode=student&lang=${lang}`;
 
   const formatTimer = (sec) => {
     const m = Math.floor(sec / 60);
