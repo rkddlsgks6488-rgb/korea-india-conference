@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Send, Heart, CheckCircle2, Sparkles, Trophy, Globe } from 'lucide-react';
+import { Send, Heart, CheckCircle2, Sparkles, Trophy, Globe, Home } from 'lucide-react';
 import { STAGES, CATEGORIES, REFLECTION_MOODS } from '../constants';
 import { TRANSLATIONS } from '../i18n';
 import CertificateCard from './CertificateCard';
 import TranslateButton from './TranslateButton';
 
-export default function StudentView({ state, socket, embedded = false, lang = 'ko', setLang }) {
+export default function StudentView({ state, socket, embedded = false, lang = 'ko', setLang, onGoHome }) {
   const [joined, setJoined] = useState(false);
   const [name, setName] = useState('');
   const [country, setCountry] = useState('KR');
@@ -89,14 +89,27 @@ export default function StudentView({ state, socket, embedded = false, lang = 'k
   if (!joined) {
     return (
       <div className={`${embedded ? 'h-full' : 'min-h-screen'} bg-slate-50 flex items-center justify-center p-4 relative`}>
-        {setLang && !embedded && (
-          <button
-            onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')}
-            className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-xs font-extrabold text-slate-700 cursor-pointer"
-          >
-            <Globe className="w-3.5 h-3.5 text-indigo-600" />
-            {lang === 'ko' ? '한국어' : 'EN'}
-          </button>
+        {!embedded && (
+          <div className="absolute top-4 right-4 flex items-center gap-2">
+            {onGoHome && (
+              <button
+                onClick={onGoHome}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-xs font-extrabold text-slate-700 cursor-pointer"
+              >
+                <Home className="w-3.5 h-3.5 text-slate-600" />
+                {t.landing.home}
+              </button>
+            )}
+            {setLang && (
+              <button
+                onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-xs font-extrabold text-slate-700 cursor-pointer"
+              >
+                <Globe className="w-3.5 h-3.5 text-indigo-600" />
+                {lang === 'ko' ? '한국어' : 'EN'}
+              </button>
+            )}
+          </div>
         )}
 
         <form
@@ -189,6 +202,15 @@ export default function StudentView({ state, socket, embedded = false, lang = 'k
               className="px-2 py-1 rounded-full border border-slate-200 text-[11px] font-bold text-slate-600 cursor-pointer"
             >
               {lang === 'ko' ? 'EN' : '한국어'}
+            </button>
+          )}
+          {!embedded && onGoHome && (
+            <button
+              onClick={onGoHome}
+              className="p-1.5 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer"
+              title={t.landing.home}
+            >
+              <Home className="w-3.5 h-3.5" />
             </button>
           )}
         </div>

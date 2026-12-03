@@ -23,6 +23,7 @@ import {
   Globe,
   Lock,
   FileDown,
+  Home,
 } from 'lucide-react';
 import { STAGES, CATEGORIES } from '../constants';
 import { TRANSLATIONS } from '../i18n';
@@ -40,7 +41,7 @@ const BAR_COLORS = [
   'bg-violet-500',
 ];
 
-export default function PresenterView({ state, socket, compact = false, lang = 'en', setLang }) {
+export default function PresenterView({ state, socket, compact = false, lang = 'en', setLang, onGoHome }) {
   const [showQR, setShowQR] = useState(false);
   const [newOption, setNewOption] = useState('');
   const [selectedCertUser, setSelectedCertUser] = useState(null);
@@ -206,6 +207,17 @@ export default function PresenterView({ state, socket, compact = false, lang = '
             >
               <Globe className="w-3.5 h-3.5 text-indigo-600" />
               {lang === 'ko' ? '한국어' : 'EN'}
+            </button>
+          )}
+
+          {!compact && onGoHome && (
+            <button
+              onClick={onGoHome}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-xs font-extrabold text-slate-700 cursor-pointer transition"
+              title={t.landing.home}
+            >
+              <Home className="w-3.5 h-3.5 text-slate-600" />
+              <span className="hidden sm:inline">{t.landing.home}</span>
             </button>
           )}
         </div>

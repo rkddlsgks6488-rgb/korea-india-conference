@@ -51,6 +51,17 @@ export default function App() {
     };
   }, []);
 
+  const handleGoHome = () => {
+    setMode('landing');
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('mode');
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // ignore
+    }
+  };
+
   if (!state) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 font-bold text-sm">
@@ -60,11 +71,11 @@ export default function App() {
   }
 
   if (mode === 'presenter') {
-    return <PresenterView state={state} socket={socket} lang={lang} setLang={setLang} />;
+    return <PresenterView state={state} socket={socket} lang={lang} setLang={setLang} onGoHome={handleGoHome} />;
   }
 
   if (mode === 'student') {
-    return <StudentView state={state} socket={socket} lang={lang} setLang={setLang} />;
+    return <StudentView state={state} socket={socket} lang={lang} setLang={setLang} onGoHome={handleGoHome} />;
   }
 
   if (mode === 'split') {
@@ -200,6 +211,10 @@ export default function App() {
             </div>
             <div className="mt-4 text-xs font-extrabold text-amber-600">{t.landing.studentBtn}</div>
           </button>
+        </div>
+
+        <div className="mt-7 pt-4 border-t border-slate-200/70 text-xs font-bold text-slate-500">
+          {lang === 'ko' ? '출처: 하모쌤' : 'Created by 하모쌤'}
         </div>
       </div>
     </div>
